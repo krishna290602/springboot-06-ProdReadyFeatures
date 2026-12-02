@@ -1,5 +1,6 @@
 package com.springboot.sb_04_01_BasicSetup.configs;
 
+import com.springboot.sb_04_01_BasicSetup.entities.enums.Permission;
 import com.springboot.sb_04_01_BasicSetup.filters.JwtAuthFilter;
 import com.springboot.sb_04_01_BasicSetup.handlers.OAuth2SuccessHandler;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +23,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import static com.springboot.sb_04_01_BasicSetup.entities.enums.Role.ADMIN;
+import static com.springboot.sb_04_01_BasicSetup.entities.enums.Role.CREATOR;
 
 @Configuration
 @EnableWebSecurity
@@ -42,7 +44,11 @@ public class WebSecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(publicRoutes).permitAll()
                         .requestMatchers(HttpMethod.GET ,"/posts/**").permitAll()
-                        .requestMatchers(HttpMethod.POST ,"/posts/**").hasRole(ADMIN.name())
+                        .requestMatchers(HttpMethod.POST ,"/posts/**").hasAnyRole(ADMIN.name(), CREATOR.name())
+                        .requestMatchers(HttpMethod.POST ,"/posts/**").hasAnyAuthority(Permission.POST_CREATE.name())
+                        .requestMatchers(HttpMethod.GET ,"/posts/**").hasAnyAuthority(Permission.POST_VIEW.name())
+                        .requestMatchers(HttpMethod.PUT ,"/posts/**").hasAnyAuthority(Permission.POST_UPDATE.name())
+                        .requestMatchers(HttpMethod.DELETE ,"/posts/**").hasAnyAuthority(Permission.POST_DELETE.name())
 //                        .requestMatchers("/posts/**").hasAnyRole("ADMIN")
                         .anyRequest().authenticated())
                 // JFF - Disable CSRF Validation at backend
