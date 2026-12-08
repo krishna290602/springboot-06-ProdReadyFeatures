@@ -42,6 +42,9 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public PostDTO createNewPost(PostDTO inputPost) {
+
+        UserEntity user = (UserEntity) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
         PostEntity postEntity = modelMapper.map(inputPost, PostEntity.class);
         postRepository.save(postEntity);
         return modelMapper.map(postEntity, PostDTO.class);

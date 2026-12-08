@@ -20,6 +20,9 @@ public class PostEntity extends AuditableEntity{
 
     private String description;
 
+    @ManyToOne // (fetch = FetchType.LAZY)
+    private UserEntity user;
+
     public Long getId() {
         return id;
     }
@@ -42,5 +45,13 @@ public class PostEntity extends AuditableEntity{
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public UserEntity getUser() {
+        return user;
+    }
+
+    public void setUser(UserEntity user) {
+        this.user = user;
     }
 }

@@ -10,6 +10,7 @@ public class PostDTO {
     private LocalDateTime updateDate;
     private String createdBy;
     private String updatedBy;
+    private UserDTO userDto;
 
     public PostDTO() {}
 
@@ -77,5 +78,13 @@ public class PostDTO {
 
     public void setUpdatedBy(String updatedBy) {
         this.updatedBy = updatedBy;
+    }
+
+    public UserDTO getUserDto() {
+        return userDto;
+    }
+
+    public void setUserDto(UserDTO userDto) {
+        this.userDto = userDto;
     }
 }
